@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="ABHI FF TOOLS offers Free Fire sensitivity presets, a customizable sensitivity calculator, HUD layout guides and player profile tools.">
+  <meta name="keywords" content="Free Fire sensitivity, Free Fire HUD, sensitivity calculator, gaming tips, ABHI FF TOOLS">
+  <meta property="og:title" content="ABHI FF TOOLS | Gaming Settings & Guides">
+  <meta property="og:description" content="Explore sensitivity settings, HUD guides and player tools for Free Fire gamers.">
+  <meta property="og:type" content="website">
+  <title>ABHI FF TOOLS | Free Fire Settings & Guides</title>
+  <style>
+    :root{--bg:#07111f;--panel:#101f33;--panel2:#142943;--line:#25435f;--cyan:#22d3ee;--blue:#388bff;--muted:#a8bbd0;--white:#f5f9ff}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+    a{color:inherit}
+    .wrap{width:min(1080px,92%);margin:auto}
+    header{position:sticky;top:0;z-index:10;background:rgba(7,17,31,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+    .nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{font-size:21px;font-weight:900;letter-spacing:.5px;color:var(--cyan);text-decoration:none;white-space:nowrap}
+    .brand span{color:white}
+    nav{display:flex;gap:18px;flex-wrap:wrap}
+    nav a{text-decoration:none;color:#d6e5f5;font-size:14px}
+    nav a:hover{color:var(--cyan)}
+    .hero{padding:76px 0 62px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#123e68 0%,#0a1a2e 42%,var(--bg) 76%)}
+    .eyebrow{color:var(--cyan);font-size:12px;font-weight:bold;letter-spacing:3px}
+    h1{font-size:clamp(34px,7vw,64px);line-height:1.08;margin:15px 0;color:white}
+    .gradient{background:linear-gradient(90deg,#22d3ee,#5798ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero p{max-width:650px;margin:0 auto 25px;color:var(--muted);font-size:17px}
+    .btn{display:inline-block;border:0;border-radius:10px;padding:12px 18px;background:linear-gradient(90deg,#0891b2,#2563eb);color:white;font-weight:bold;text-decoration:none;cursor:pointer}
+    .btn.secondary{background:#1b3049;border:1px solid var(--line)}
+    section{padding:38px 0;scroll-margin-top:82px}
+    .section-title{text-align:center;margin:0 0 8px;font-size:29px}
+    .section-sub{text-align:center;color:var(--muted);margin:0 auto 25px;max-width:650px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .card{background:linear-gradient(145deg,var(--panel),#0c192a);border:1px solid var(--line);border-radius:16px;padding:20px}
+    .card h3{margin:0 0 7px}
+    .card p{color:var(--muted);margin:0 0 14px}
+    .icon{font-size:27px;margin-bottom:7px}
+    .toolbox{max-width:760px;margin:auto}
+    label{display:block;font-size:14px;color:#dceafa;margin:12px 0 5px}
+    input,select{width:100%;padding:12px;border:1px solid #355574;border-radius:9px;background:#081626;color:white;font:inherit}
+    input[type=range]{padding:0;accent-color:var(--cyan)}
+    .value{float:right;color:var(--cyan);font-weight:bold}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+    .result{margin-top:15px;padding:14px;border-radius:10px;background:#081626;border:1px solid var(--line);color:#b9f5ff;white-space:pre-line}
+    .hud-layout{position:relative;min-height:235px;border:1px solid #42617e;border-radius:15px;background:linear-gradient(135deg,#172e49,#091626);overflow:hidden;margin:14px 0}
+    .hud-layout:before{content:"";position:absolute;inset:12px;border:1px dashed #5c7895;border-radius:12px}
+    .hud-btn{position:absolute;display:grid;place-items:center;border:2px solid #8adff0;background:#0b7894aa;border-radius:50%;font-size:11px;font-weight:bold;width:54px;height:54px}
+    .fire{right:9%;bottom:24%;width:68px;height:68px}.jump{right:27%;bottom:18%}.crouch{right:42%;bottom:15%;width:44px;height:44px}.scope{left:10%;bottom:25%}.move{left:12%;top:24%;width:75px;height:75px}
+    .profile-preview{margin-top:15px;display:none}
+    .profile-preview.show{display:block}
+    .profile-avatar{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#0891b2,#2563eb);font-size:28px}
+    .profile-row{display:flex;align-items:center;gap:14px}
+    ul{color:#c8d8e9;padding-left:22px}
+    li{margin:7px 0}
+    .notice{font-size:13px;color:#9fb3c9}
+    footer{border-top:1px solid var(--line);padding:25px 0;text-align:center;color:#9fb3c9;font-size:13px}
+    @media(max-width:650px){.nav{padding:12px 0;align-items:flex-start;flex-direction:column}nav{gap:12px}.hero{padding:55px 0 45px}.grid{grid-template-columns:1fr}.card{padding:17px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home">ABHI <span>FF TOOLS</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#home">Home</a><a href="#tools">Tools</a><a href="#sensitivity">Sensitivity</a><a href="#hud">HUD Guide</a><a href="#profile">Player Profile</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="wrap">
+      <div class="eyebrow">GAMING • SETTINGS • SKILLS</div>
+      <h1>LEVEL UP YOUR <span class="gradient">GAME</span></h1>
+      <p>Explore customizable sensitivity suggestions, practical HUD layout guidance and a simple player profile showcase.</p>
+      <a class="btn" href="#tools">Explore Tools</a>
+      <a class="btn secondary" href="#sensitivity">Try Calculator</a>
+    </div>
+  </section>
+
+  <section id="tools">
+    <div class="wrap">
+      <h2 class="section-title">Gaming Toolkit</h2>
+      <p class="section-sub">Helpful tools and guides to build a comfortable play style. Settings are suggestions—adjust them to your device and preference.</p>
+      <div class="grid">
+        <article class="card"><div class="icon">🎯</div><h3>Sensitivity Calculator</h3><p>Choose a preset or adjust each slider to create your own settings.</p><a class="btn" href="#sensitivity">Open Calculator</a></article>
+        <article class="card"><div class="icon">📱</div><h3>Custom HUD Guide</h3><p>See a sample button layout and tips for comfortable controls.</p><a class="btn" href="#hud">View HUD Guide</a></article>
+        <article class="card"><div class="icon">🔥</div><h3>Aim & Headshot Tips</h3><p>Practice crosshair placement, controlled drag movement and aim consistency.</p><a class="btn" href="#tips">Read Tips</a></article>
+        <article class="card"><div class="icon">👑</div><h3>Player Profile</h3><p>Create a profile card preview using your gaming details.</p><a class="btn" href="#profile">Create Profile</a></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="sensitivity">
+    <div class="wrap toolbox">
+      <h2 class="section-title">🎯 Sensitivity Calculator</h2>
+      <p class="section-sub">These are editable starting suggestions, not guaranteed best settings for every phone or player.</p>
+      <div class="card">
+        <label for="preset">Choose a starting preset</label>
+        <select id="preset">
+          <option value="balanced">Balanced</option><option value="fast">Fast movement</option><option value="steady">Steady aim</option>
+        </select>
+        <div id="sliders"></div>
+        <div class="actions">
+          <button class="btn" id="copySettings" type="button">Copy Settings</button>
+          <button class="btn secondary" id="resetSettings" type="button">Reset preset</button>
+        </div>
+        <div class="result" id="settingsOutput" aria-live="polite"></div>
+        <p class="notice">Tip: Test small changes in training mode. The right values depend on screen size, touch response and personal comfort.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="hud">
+    <div class="wrap">
+      <h2 class="section-title">📱 Custom HUD Guide</h2>
+      <p class="section-sub">Sample layout only. Move and resize buttons in the game to match your fingers and screen.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Sample control layout</h3>
+          <div class="hud-layout" role="img" aria-label="Illustrative HUD layout with movement, scope, fire, jump and crouch controls">
+            <div class="hud-btn move">MOVE</div><div class="hud-btn scope">SCOPE</div><div class="hud-btn fire">FIRE</div><div class="hud-btn jump">JUMP</div><div class="hud-btn crouch">CROUCH</div>
+          </div>
+          <p class="notice">Illustrative diagram—not an in-game screenshot or an importable HUD code.</p>
+        </div>
+        <div class="card">
+          <h3>HUD setup tips</h3>
+          <ul>
+            <li>Place the fire button where your firing finger can reach it comfortably.</li>
+            <li>Keep jump and crouch close enough to tap without losing camera control.</li>
+            <li>Leave open space for camera movement.</li>
+            <li>Use a button size that is easy to tap without blocking your view.</li>
+            <li>Practice your layout in training mode before ranked matches.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tips">
+    <div class="wrap">
+      <h2 class="section-title">🔥 Aim & Headshot Practice Tips</h2>
+      <p class="section-sub">Build consistency with practice rather than expecting one setting to guarantee headshots.</p>
+      <div class="grid">
+        <article class="card"><h3>1. Crosshair placement</h3><p>Keep your crosshair around upper-body level while moving, then make controlled adjustments.</p></article>
+        <article class="card"><h3>2. Controlled movement</h3><p>Practice short, deliberate aim movements instead of making rushed swipes.</p></article>
+        <article class="card"><h3>3. Training routine</h3><p>Warm up regularly and repeat the same drills so you can measure improvement.</p></article>
+        <article class="card"><h3>4. Tune one thing at a time</h3><p>Change one sensitivity value, test it, and keep it only if it feels more comfortable.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="profile">
+    <div class="wrap toolbox">
+      <h2 class="section-title">👑 Player Profile Maker</h2>
+      <p class="section-sub">Enter your details to preview a player card on this device. This form does not publish or upload your details.</p>
+      <div class="card">
+        <label for="playerName">Player name</label><input id="playerName" maxlength="24" placeholder="Example: ABHI GAMER">
+        <label for="playerUid">Player UID (optional)</label><input id="playerUid" inputmode="numeric" maxlength="20" placeholder="Enter your game UID">
+        <label for="playerLevel">Player level (optional)</label><input id="playerLevel" type="number" min="1" max="999" placeholder="Example: 50">
+        <label for="playerStyle">Favourite play style</label>
+        <select id="playerStyle"><option>Rusher</option><option>Sniper</option><option>Support</option><option>Balanced</option></select>
+        <div class="actions"><button class="btn" id="makeProfile" type="button">Create Preview</button><button class="btn secondary" id="clearProfile" type="button">Clear</button></div>
+        <div class="card profile-preview" id="profilePreview" aria-live="polite">
+          <div class="profile-row"><div class="profile-avatar">👑</div><div><h3 id="previewName">PLAYER</h3><div class="notice">ABHI FF TOOLS PLAYER CARD</div></div></div>
+          <p id="previewDetails"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap toolbox">
+      <div class="card">
+        <h2>About ABHI FF TOOLS</h2>
+        <p>ABHI FF TOOLS is an independent fan-made gaming guide website. It provides general gaming tips, sensitivity suggestions, HUD guidance and a player profile preview.</p>
+        <p class="notice">This website is not affiliated with, sponsored by, or endorsed by Garena. Game names and trademarks belong to their respective owners.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>ABHI FF TOOLS</strong> · Made for gamers</p>
+    <p>© <span id="year"></span> ABHI FF TOOLS. All rights reserved.</p>
+    <p>Independent fan-made guide. Not an official Garena website.</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const labels = ["General","Red Dot","2x Scope","4x Scope","Sniper Scope","Free Look"];
+  const presets = {
+    balanced:[90,85,80,75,50,65],
+    fast:[100,95,90,85,60,75],
+    steady:[80,75,70,65,45,55]
+  };
+  const sliderBox = document.getElementById("sliders");
+  const preset = document.getElementById("preset");
+  const output = document.getElementById("settingsOutput");
+
+  function renderSliders(values) {
+    sliderBox.innerHTML = "";
+    labels.forEach((label,index) => {
+      const row = document.createElement("div");
+      const title = document.createElement("label");
+      title.htmlFor = "setting" + index;
+      title.textContent = label;
+      const value = document.createElement("span");
+      value.className = "value";
+      value.id = "value" + index;
+      value.textContent = values[index];
+      title.appendChild(value);
+      const slider = document.createElement("input");
+      slider.type = "range";
+      slider.min = "0";
+      slider.max = "200";
+      slider.value = values[index];
+      slider.id = "setting" + index;
+      slider.addEventListener("input", updateOutput);
+      row.append(title,slider);
+      sliderBox.appendChild(row);
+    });
+    updateOutput();
+  }
+  function currentValues() {
+    return [...sliderBox.querySelectorAll('input[type="range"]')].map(el => Number(el.value));
+  }
+  function updateOutput() {
+    const values = currentValues();
+    labels.forEach((_,i) => {
+      const valueNode = document.getElementById("value" + i);
+      if (valueNode && values[i] !== undefined) valueNode.textContent = values[i];
+    });
+    output.textContent = labels.map((label,i) => label + ": " + values[i]).join("\n");
+  }
+  preset.addEventListener("change", () => renderSliders(presets[preset.value]));
+  document.getElementById("resetSettings").addEventListener("click", () => renderSliders(presets[preset.value]));
+  document.getElementById("copySettings").addEventListener("click", async () => {
+    const text = labels.map((label,i) => label + ": " + currentValues()[i]).join("\n");
+    try {
+      await navigator.clipboard.writeText(text);
+      document.getElementById("copySettings").textContent = "Copied!";
+      setTimeout(() => document.getElementById("copySettings").textContent = "Copy Settings", 1600);
+    } catch {
+      output.textContent = text + "\n\nSelect and copy these settings manually.";
+    }
+  });
+
+  document.getElementById("makeProfile").addEventListener("click", () => {
+    const name = document.getElementById("playerName").value.trim();
+    const uid = document.getElementById("playerUid").value.trim();
+    const level = document.getElementById("playerLevel").value.trim();
+    const style = document.getElementById("playerStyle").value;
+    if (!name) { alert("Please enter a player name."); return; }
+    document.getElementById("previewName").textContent = name;
+    const details = [];
+    if (uid) details.push("UID: " + uid);
+    if (level) details.push("Level: " + level);
+    details.push("Play style: " + style);
+    document.getElementById("previewDetails").textContent = details.join("  •  ");
+    document.getElementById("profilePreview").classList.add("show");
+  });
+  document.getElementById("clearProfile").addEventListener("click", () => {
+    ["playerName","playerUid","playerLevel"].forEach(id => document.getElementById(id).value = "");
+    document.getElementById("profilePreview").classList.remove("show");
+  });
+  document.getElementById("year").textContent = new Date().getFullYear();
+  renderSliders(presets.balanced);
+})();
+</script>
+</body>
+</html>
